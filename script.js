@@ -113,8 +113,6 @@ if (gallery) {
   showPhoto(0);
   restartAutoplay();
 }
-
-
 // CARROSSEL DE SERVIÇOS
 const serviceGallery = document.getElementById("serviceGallery");
 
@@ -126,8 +124,12 @@ if (serviceGallery) {
 
   let currentService = 0;
   let serviceAutoplay;
+  let touchStartX = 0;
+  let touchStartY = 0;
 
   function showService(index) {
+    if (!cards.length) return;
+
     currentService = (index + cards.length) % cards.length;
 
     cards.forEach((card, i) => {
@@ -167,6 +169,34 @@ if (serviceGallery) {
       restartServiceAutoplay();
     });
   });
+
+  // ARRASTAR AS FOTOS NO CELULAR
+  serviceGallery.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+    clearInterval(serviceAutoplay);
+  }, { passive: true });
+
+  serviceGallery.addEventListener("touchend", (event) => {
+    const touchEndX = event.changedTouches[0].clientX;
+    const touchEndY = event.changedTouches[0].clientY;
+
+    const differenceX = touchStartX - touchEndX;
+    const differenceY = touchStartY - touchEndY;
+
+    if (
+      Math.abs(differenceX) > 40 &&
+      Math.abs(differenceX) > Math.abs(differenceY)
+    ) {
+      if (differenceX > 0) {
+        showService(currentService + 1);
+      } else {
+        showService(currentService - 1);
+      }
+    }
+
+    restartServiceAutoplay();
+  }, { passive: true });
 
   showService(0);
   restartServiceAutoplay();
