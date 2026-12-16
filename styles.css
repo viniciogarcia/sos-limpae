@@ -319,6 +319,23 @@
     gap: 9px;
     z-index: 20;
   }
+  .gallery-dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #0756a6;
+    opacity: 0.45;
+    cursor: pointer;
+  }
+
+  .gallery-dot.active {
+    opacity: 1;
+    background: #ffcc32;
+    transform: scale(1.25);
+  }
 }
 .hero-gallery-item img {
   width: 100%;
