@@ -44,15 +44,19 @@ if (gallery) {
     autoplay = setInterval(() => showPhoto(current + 1), 4000);
   }
 
+  if (prev) {
   prev.addEventListener("click", () => {
     showPhoto(current - 1);
     restartAutoplay();
   });
+}
 
+if (next) {
   next.addEventListener("click", () => {
     showPhoto(current + 1);
     restartAutoplay();
   });
+}
 
   dots.forEach((dot, i) => {
     dot.addEventListener("click", () => {
