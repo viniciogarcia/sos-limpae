@@ -312,11 +312,14 @@
   .gallery-dots {
     display: flex;
     position: absolute;
-    top: calc(100% + 12px);
+    bottom: 0;
     left: 0;
     right: 0;
     justify-content: center;
+    align-items: center;
     gap: 9px;
+    padding: 12px 0;
+    background: #ffffff;
     z-index: 20;
   }
   .gallery-dot {
