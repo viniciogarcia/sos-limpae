@@ -20,7 +20,7 @@ const gallery = document.getElementById("heroGallery");
 
 if (gallery) {
   const items = gallery.querySelectorAll(".hero-gallery-item");
-  const dots = gallery.querySelectorAll(".gallery-dot");
+  const dots = document.querySelectorAll(".gallery-dot");
   const prev = gallery.querySelector(".gallery-prev");
   const next = gallery.querySelector(".gallery-next");
 
@@ -65,7 +65,7 @@ if (gallery) {
   restartAutoplay();
 }
 
-// CARROSSEL DE SERVIÇOS NO CELULAR
+// CARROSSEL DE SERVIÇOS
 const serviceGallery = document.getElementById("serviceGallery");
 
 if (serviceGallery) {
@@ -75,6 +75,7 @@ if (serviceGallery) {
   const next = serviceGallery.querySelector(".service-next");
 
   let currentService = 0;
+  let serviceAutoplay;
 
   function showService(index) {
     currentService = (index + cards.length) % cards.length;
@@ -88,14 +89,37 @@ if (serviceGallery) {
     });
   }
 
-  prev.addEventListener("click", () => showService(currentService - 1));
-  next.addEventListener("click", () => showService(currentService + 1));
+  function restartServiceAutoplay() {
+    clearInterval(serviceAutoplay);
+
+    serviceAutoplay = setInterval(() => {
+      showService(currentService + 1);
+    }, 4000);
+  }
+
+  if (prev) {
+    prev.addEventListener("click", () => {
+      showService(currentService - 1);
+      restartServiceAutoplay();
+    });
+  }
+
+  if (next) {
+    next.addEventListener("click", () => {
+      showService(currentService + 1);
+      restartServiceAutoplay();
+    });
+  }
 
   dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => showService(i));
+    dot.addEventListener("click", () => {
+      showService(i);
+      restartServiceAutoplay();
+    });
   });
 
   showService(0);
+  restartServiceAutoplay();
 }
 
 // CARROSSEL DE AVALIAÇÕES NO CELULAR
