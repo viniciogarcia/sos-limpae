@@ -171,32 +171,37 @@ if (serviceGallery) {
   showService(0);
   restartServiceAutoplay();
 }
-
-
-// CARROSSEL DE AVALIAÇÕES NO CELULAR
+// CARROSSEL DE AVALIAÇÕES
 const reviewsGrid = document.querySelector(".reviews-grid");
 
 if (reviewsGrid) {
   const reviewCards = reviewsGrid.querySelectorAll(".review-card");
-  const reviewDots = document.querySelectorAll(".review-dot");
+  const reviewDots = document.querySelectorAll(".reviews-dots .review-dot");
 
-  let reviewTouchStartX = 0;
-  let reviewStartIndex = 0;
+  let reviewAutoplay;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartIndex = 0;
 
   function getReviewIndex() {
-    if (!reviewCards.length) return 0;
+    const gridRect = reviewsGrid.getBoundingClientRect();
+    const center = gridRect.left + reviewsGrid.clientWidth / 2;
 
-    return reviewCards.reduce((closestIndex, card, index) => {
-      const currentDistance = Math.abs(
-        card.offsetLeft - reviewsGrid.scrollLeft
-      );
+    let closestIndex = 0;
+    let closestDistance = Infinity;
 
-      const closestDistance = Math.abs(
-        reviewCards[closestIndex].offsetLeft - reviewsGrid.scrollLeft
-      );
+    reviewCards.forEach((card, index) => {
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const distance = Math.abs(center - cardCenter);
 
-      return currentDistance < closestDistance ? index : closestIndex;
-    }, 0);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    return closestIndex;
   }
 
   function updateReviewDots() {
@@ -208,53 +213,66 @@ if (reviewsGrid) {
   }
 
   function goToReview(index) {
-    if (!reviewCards.length) return;
-
     const target = (index + reviewCards.length) % reviewCards.length;
 
     reviewsGrid.scrollTo({
       left: reviewCards[target].offsetLeft - reviewCards[0].offsetLeft,
       behavior: "smooth"
     });
+
+    reviewDots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === target);
+    });
   }
 
-  // Bolinhas
+  function restartReviewAutoplay() {
+    clearInterval(reviewAutoplay);
+
+    reviewAutoplay = setInterval(() => {
+      if (window.innerWidth <= 800) {
+        goToReview(getReviewIndex() + 1);
+      }
+    }, 5000);
+  }
+
   reviewDots.forEach((dot, index) => {
     dot.addEventListener("click", () => {
       goToReview(index);
+      restartReviewAutoplay();
     });
   });
 
   reviewsGrid.addEventListener("scroll", updateReviewDots);
-  window.addEventListener("resize", updateReviewDots);
 
-  // Arrastar no celular
+  reviewsGrid.style.touchAction = "pan-y";
+
   reviewsGrid.addEventListener("touchstart", (event) => {
-    reviewTouchStartX = event.changedTouches[0].clientX;
-    reviewStartIndex = getReviewIndex();
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+    touchStartIndex = getReviewIndex();
+    clearInterval(reviewAutoplay);
   }, { passive: true });
 
   reviewsGrid.addEventListener("touchend", (event) => {
-    const touchEndX = event.changedTouches[0].clientX;
-    const movement = reviewTouchStartX - touchEndX;
+    const endX = event.changedTouches[0].clientX;
+    const endY = event.changedTouches[0].clientY;
 
-    // Se tentar passar da última avaliação, volta à primeira
+    const differenceX = touchStartX - endX;
+    const differenceY = touchStartY - endY;
+
     if (
-      movement > 40 &&
-      reviewStartIndex === reviewCards.length - 1
+      Math.abs(differenceX) > 40 &&
+      Math.abs(differenceX) > Math.abs(differenceY)
     ) {
-      goToReview(0);
+      goToReview(touchStartIndex + (differenceX > 0 ? 1 : -1));
     }
+
+    restartReviewAutoplay();
   }, { passive: true });
 
-  // Passagem automática das avaliações
-  setInterval(() => {
-    if (window.innerWidth > 800 || !reviewCards.length) return;
-
-    const currentIndex = getReviewIndex();
-    goToReview(currentIndex + 1);
-  }, 5000);
+  window.addEventListener("resize", updateReviewDots);
 
   updateReviewDots();
+  restartReviewAutoplay();
 }
 
