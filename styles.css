@@ -312,7 +312,7 @@
   .gallery-dots {
     display: flex;
     position: absolute;
-    bottom: 12px;
+    top: calc(100% + 12px);
     left: 0;
     right: 0;
     justify-content: center;
