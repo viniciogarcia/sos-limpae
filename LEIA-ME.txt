@@ -1,0 +1,22 @@
+SOS Limpaê — site inicial
+
+ARQUIVOS
+- index.html: conteúdo do site
+- styles.css: cores, fontes, espaçamentos e layout
+- script.js: menu para celular e ano automático
+- assets/logo.png: coloque aqui a logomarca oficial, em PNG.
+
+COMO COLOCAR AS FOTOS
+1. Salve uma foto de sofá como assets/sofa.jpg
+2. Salve uma foto de colchão como assets/colchao.jpg
+3. Salve uma foto automotiva como assets/automotivo.jpg
+4. No index.html, procure os blocos "service-image photo-placeholder" e troque cada bloco por:
+   <div class="service-image"><img src="assets/sofa.jpg" alt="Higienização de sofá"></div>
+   Faça o mesmo para colchao.jpg e automotivo.jpg.
+5. Para a foto principal, substitua o bloco "hero-photo photo-placeholder" por:
+   <div class="hero-photo"><img src="assets/hero.jpg" alt="Higienização profissional de estofado"></div>
+
+ANTES DE PUBLICAR
+- Confira telefone, Instagram, textos e área atendida.
+- Use fotos próprias ou imagens que você tenha autorização para usar.
+- O site está preparado para GitHub Pages, que oferece hospedagem gratuita para sites estáticos.
