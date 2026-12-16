@@ -26,6 +26,8 @@ if (gallery) {
 
   let current = 0;
   let autoplay;
+  let touchStartX = 0;
+  let touchStartY = 0;
 
   function showPhoto(index) {
     current = (index + items.length) % items.length;
@@ -39,25 +41,33 @@ if (gallery) {
     });
   }
 
-  function restartAutoplay() {
+  function pauseAutoplay() {
     clearInterval(autoplay);
-    autoplay = setInterval(() => showPhoto(current + 1), 4000);
   }
 
+  function restartAutoplay() {
+    pauseAutoplay();
+    autoplay = setInterval(() => {
+      showPhoto(current + 1);
+    }, 4000);
+  }
+
+  // Setas
   if (prev) {
-  prev.addEventListener("click", () => {
-    showPhoto(current - 1);
-    restartAutoplay();
-  });
-}
+    prev.addEventListener("click", () => {
+      showPhoto(current - 1);
+      restartAutoplay();
+    });
+  }
 
-if (next) {
-  next.addEventListener("click", () => {
-    showPhoto(current + 1);
-    restartAutoplay();
-  });
-}
+  if (next) {
+    next.addEventListener("click", () => {
+      showPhoto(current + 1);
+      restartAutoplay();
+    });
+  }
 
+  // Bolinhas
   dots.forEach((dot, i) => {
     dot.addEventListener("click", () => {
       showPhoto(i);
@@ -65,9 +75,45 @@ if (next) {
     });
   });
 
+  // Pausar quando o mouse estiver sobre a foto
+  gallery.addEventListener("mouseenter", pauseAutoplay);
+  gallery.addEventListener("mouseleave", restartAutoplay);
+
+  // Pausar enquanto o dedo estiver sobre a foto
+  gallery.addEventListener("touchstart", (event) => {
+    pauseAutoplay();
+
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+  }, { passive: true });
+
+  gallery.addEventListener("touchend", (event) => {
+    const touchEndX = event.changedTouches[0].clientX;
+    const touchEndY = event.changedTouches[0].clientY;
+
+    const differenceX = touchStartX - touchEndX;
+    const differenceY = touchStartY - touchEndY;
+
+    // Só troca se o movimento for predominantemente horizontal
+    if (Math.abs(differenceX) > 40 &&
+        Math.abs(differenceX) > Math.abs(differenceY)) {
+
+      if (differenceX > 0) {
+        showPhoto(current + 1);
+      } else {
+        showPhoto(current - 1);
+      }
+    }
+
+    restartAutoplay();
+  }, { passive: true });
+
+  gallery.addEventListener("touchcancel", restartAutoplay);
+
   showPhoto(0);
   restartAutoplay();
 }
+
 
 // CARROSSEL DE SERVIÇOS
 const serviceGallery = document.getElementById("serviceGallery");
@@ -126,50 +172,89 @@ if (serviceGallery) {
   restartServiceAutoplay();
 }
 
-// CARROSSEL DE AVALIAÇÕES NO CELULAR
 
+// CARROSSEL DE AVALIAÇÕES NO CELULAR
 const reviewsGrid = document.querySelector(".reviews-grid");
 
 if (reviewsGrid) {
   const reviewCards = reviewsGrid.querySelectorAll(".review-card");
   const reviewDots = document.querySelectorAll(".review-dot");
 
+  let reviewTouchStartX = 0;
+  let reviewStartIndex = 0;
+
+  function getReviewIndex() {
+    if (!reviewCards.length) return 0;
+
+    return reviewCards.reduce((closestIndex, card, index) => {
+      const currentDistance = Math.abs(
+        card.offsetLeft - reviewsGrid.scrollLeft
+      );
+
+      const closestDistance = Math.abs(
+        reviewCards[closestIndex].offsetLeft - reviewsGrid.scrollLeft
+      );
+
+      return currentDistance < closestDistance ? index : closestIndex;
+    }, 0);
+  }
+
   function updateReviewDots() {
-    const currentIndex = Math.round(
-      reviewsGrid.scrollLeft / reviewCards[0].offsetWidth
-    );
+    const currentIndex = getReviewIndex();
 
     reviewDots.forEach((dot, index) => {
       dot.classList.toggle("active", index === currentIndex);
     });
   }
 
+  function goToReview(index) {
+    if (!reviewCards.length) return;
+
+    const target = (index + reviewCards.length) % reviewCards.length;
+
+    reviewsGrid.scrollTo({
+      left: reviewCards[target].offsetLeft - reviewCards[0].offsetLeft,
+      behavior: "smooth"
+    });
+  }
+
+  // Bolinhas
   reviewDots.forEach((dot, index) => {
     dot.addEventListener("click", () => {
-      reviewsGrid.scrollTo({
-        left: reviewCards[index].offsetLeft - reviewCards[0].offsetLeft,
-        behavior: "smooth"
-      });
+      goToReview(index);
     });
   });
 
   reviewsGrid.addEventListener("scroll", updateReviewDots);
   window.addEventListener("resize", updateReviewDots);
 
-  // PASSAGEM AUTOMÁTICA DAS AVALIAÇÕES
+  // Arrastar no celular
+  reviewsGrid.addEventListener("touchstart", (event) => {
+    reviewTouchStartX = event.changedTouches[0].clientX;
+    reviewStartIndex = getReviewIndex();
+  }, { passive: true });
+
+  reviewsGrid.addEventListener("touchend", (event) => {
+    const touchEndX = event.changedTouches[0].clientX;
+    const movement = reviewTouchStartX - touchEndX;
+
+    // Se tentar passar da última avaliação, volta à primeira
+    if (
+      movement > 40 &&
+      reviewStartIndex === reviewCards.length - 1
+    ) {
+      goToReview(0);
+    }
+  }, { passive: true });
+
+  // Passagem automática das avaliações
   setInterval(() => {
-    if (window.innerWidth > 800) return;
+    if (window.innerWidth > 800 || !reviewCards.length) return;
 
-    const currentIndex = Math.round(
-      reviewsGrid.scrollLeft / reviewCards[0].offsetWidth
-    );
-
-    const nextIndex = (currentIndex + 1) % reviewCards.length;
-
-    reviewsGrid.scrollTo({
-      left: reviewCards[nextIndex].offsetLeft - reviewCards[0].offsetLeft,
-      behavior: "smooth"
-    });
+    const currentIndex = getReviewIndex();
+    goToReview(currentIndex + 1);
   }, 5000);
+
+  updateReviewDots();
 }
 
