@@ -1,8 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{--blue:#0756a6;--blue-dark:#06366c;--blue-deep:#052b55;--sky:#eaf4ff;--yellow:#ffd34e;--ink:#13263b;--muted:#607286;--white:#fff;--line:#e6edf4;--radius:22px;--shadow:0 18px 50px rgba(5,43,85,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}a{color:inherit;text-decoration:none}.site-header {
-  height: 100px;
-  padding: 0 clamp(22px, 6vw, 90px);
+  height: 130px;
+  padding: 0 35px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -22,9 +22,9 @@
 }
 
 .brand img {
-  width: 560px;
+  width: 750px;
   max-width: none;
-  height: 110px;
+  height: 140px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -95,7 +95,7 @@
 }
 .contact{display:flex;align-items:center;justify-content:space-between;gap:50px;background:#f5faff}.contact-copy{max-width:560px}.contact h2{max-width:560px}.contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px}.button-large{padding:19px 25px;font-size:14px}.whatsapp-symbol{font-size:20px}.instagram-link{font-size:13px;color:var(--muted)}.instagram-link b{color:var(--blue);margin-left:5px}.footer{padding:25px clamp(22px,8vw,120px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8795a5;font-size:11px}.footer-brand{font-family:Manrope,sans-serif;font-size:16px;font-weight:800;color:var(--blue)}.footer-brand b{color:#2683d5}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:60px;gap:20px}{height:360px}..hero-visualhero-photo{height:310px}.service-grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:35px}{width:.about-mark230px;height:180px}.contact{align-items:flex-start;flex-direction:column}.contact-actions{width:100%}}
-@media(max-width:600px){.site-header{height:70px;padding:0 20px}.brand img{width:165px;max-width:165px;height:65px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#fff;box-shadow:0 15px 25px rgba(5,43,85,.1);flex-direction:column;align-items:stretch;gap:18px}.nav.open{display:flex}.nav-cta{text-align:center}.hero{padding:48px 22px 58px;min-height:0}.hero h1{font-size:43px;letter-spacing:-1.8px}.hero-copy>p{font-size:15px}.hero-visual{height:300px;margin-top:12px}.hero-photo{height:260px;border-radius:24px}.floating-tag{left:-3px;bottom:0;padding:11px 14px}.trust-strip{justify-content:flex-start;padding:22px;gap:15px}.trust-strip>div{width:100%}.section{padding:72px 22px}.section-heading{margin-bottom:32px}.section-heading h2,.contact h2{font-size:34px;letter-spacing:-1.4px}.service-grid{grid-template-columns:1fr;gap:18px}.service-image{height:205px}.service-content p{min-height:0}.about{padding:65px 24px}.about h2{font-size:38px}.contact{padding:70px 22px}.button-large{width:100%;font-size:12px;padding:17px 13px}.footer{align-items:flex-start;flex-direction:column;gap:10px;padding:25px 22px}}
+@media(max-width:600px){.site-header{height:85px;padding:0 12px}.brand img{width:230px;max-width:230px;height:80px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:70px;left:0;right:0;padding:20px;background:#fff;box-shadow:0 15px 25px rgba(5,43,85,.1);flex-direction:column;align-items:stretch;gap:18px}.nav.open{display:flex}.nav-cta{text-align:center}.hero{padding:48px 22px 58px;min-height:0}.hero h1{font-size:43px;letter-spacing:-1.8px}.hero-copy>p{font-size:15px}.hero-visual{height:300px;margin-top:12px}.hero-photo{height:260px;border-radius:24px}.floating-tag{left:-3px;bottom:0;padding:11px 14px}.trust-strip{justify-content:flex-start;padding:22px;gap:15px}.trust-strip>div{width:100%}.section{padding:72px 22px}.section-heading{margin-bottom:32px}.section-heading h2,.contact h2{font-size:34px;letter-spacing:-1.4px}.service-grid{grid-template-columns:1fr;gap:18px}.service-image{height:205px}.service-content p{min-height:0}.about{padding:65px 24px}.about h2{font-size:38px}.contact{padding:70px 22px}.button-large{width:100%;font-size:12px;padding:17px 13px}.footer{align-items:flex-start;flex-direction:column;gap:10px;padding:25px 22px}}
 .about-mark img {
   width: 340px;
   max-width: 100%;
