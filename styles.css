@@ -545,6 +545,7 @@
   .hero-gallery-item.active {
     display: block;
   }
+}
   /* CARROSSEL DE SERVIÇOS NO COMPUTADOR */
 @media (min-width: 601px) {
   .service-grid .service-card {
