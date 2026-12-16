@@ -1027,8 +1027,8 @@
 @media (min-width: 601px) {
 
   .hero-visual {
-    width: 115%;
-    margin-left: -7.5%;
+    width: 130%;
+    margin-left: -15%;
     height: 480px;
     display: flex;
     align-items: flex-start;
